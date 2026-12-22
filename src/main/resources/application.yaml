@@ -1,0 +1,31 @@
+server:
+  address: 127.0.0.1
+  port: 8081
+
+spring:
+  application:
+    name: db-analyst-mcp-server
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/db_analyst}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+
+  sql:
+    init:
+      mode: ${DB_INIT_MODE:always}
+
+  ai:
+    mcp:
+      server:
+        name: db-analyst
+        version: 1.0.0
+        protocol: STREAMABLE
+        streamable-http:
+          mcp-endpoint: /mcp
+        type: SYNC
+        instructions: >
+          This server exposes company analytics metadata and department summaries.
+          Use list_tables to discover tables and describe_table to inspect columns.
+          Use execute_read_only_query for custom SELECT queries, including joins and aggregates.
+          Use department_summary for headcount and active project counts by reporting date.
